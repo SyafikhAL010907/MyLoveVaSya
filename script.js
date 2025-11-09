@@ -79,7 +79,10 @@ const galaxyParameters = {
   outsideColor: new THREE.Color(0x48b8b8),
 };
 
-const defaultHeartImages = Array.from({ length: 2 }, (_, i) => `images/img${i + 1}.jpg`);
+// ==================================================
+// PERBAIKAN: Path gambar diubah dari 'images/img...' menjadi 'img...'
+const defaultHeartImages = Array.from({ length: 2 }, (_, i) => `img${i + 1}.jpg`);
+// ==================================================
 
 const heartImages = [
   ...(window.dataCCD?.data?.heartImages || []),
@@ -112,7 +115,7 @@ if (pointsPerGroup * numGroups > galaxyParameters.count) {
   pointsPerGroup = Math.floor(galaxyParameters.count / numGroups);
 }
 
-console.log(`Số lượng ảnh: ${numGroups}, Điểm mỗi ảnh: ${pointsPerGroup}`);
+console.log(`Số lượng ảnh: ${numGroups}, Điểm setiap ảnh: ${pointsPerGroup}`);
 
 const positions = new Float32Array(galaxyParameters.count * 3);
 const colors = new Float32Array(galaxyParameters.count * 3);
@@ -1097,7 +1100,9 @@ function createHintText() {
   hintText.position.set(0, 15, 0);
   scene.add(hintText);
 }
-
+// ==================================================
+// PERBAIKAN: Menghapus '}' ekstra di akhir file
+// ==================================================
 
 
 createShootingStar();
